@@ -29,6 +29,10 @@ window.onerror = function(msg, src, line) {
   d.style.display = "block";
   d.textContent = "Error linea " + line + ": " + msg + "\nArchivo: " + src;
 };
+
+document.addEventListener("click", function(){
+  document.querySelectorAll('[id^="gbl-menu-"],[id^="glsg-menu-"]').forEach(function(x){x.style.display="none";});
+});
 </script>
 <script type="text/babel">
 const { useState, useEffect, useMemo, useCallback, useRef } = React;
@@ -534,7 +538,27 @@ function Informes(props){
         </div>
       </div>
       <div style={{display:"flex",gap:8,alignItems:"center"}}>
-        <a href="https://crm-lasingluten.github.io/bauer-lemans/" style={{fontSize:12,color:linColor,textDecoration:"none",fontWeight:500}}>🏠 Módulo de Gestión</a>
+        <div style={{position:"relative",display:"inline-flex"}}>
+        <button type="button" onClick={function(e){e.stopPropagation();var m=document.getElementById("gbl-menu-informes");var open=m.style.display==="block";document.querySelectorAll('[id^="gbl-menu-"],[id^="glsg-menu-"]').forEach(function(x){x.style.display="none";});m.style.display=open?"none":"block";}}
+          style={{display:"inline-flex",alignItems:"center",gap:6,fontSize:12,color:linColor,fontWeight:500,background:"none",border:"none",cursor:"pointer",padding:0,fontFamily:"inherit"}}>
+          🏠 GESTOR BAUER LEMANS <span style={{fontSize:9}}>▾</span>
+        </button>
+        <div id="gbl-menu-informes" onClick={function(e){e.stopPropagation();}}
+          style={{display:"none",position:"absolute",top:"calc(100% + 6px)",right:0,minWidth:270,maxHeight:"65vh",overflowY:"auto",background:"#fff",borderRadius:10,boxShadow:"0 10px 30px rgba(0,0,0,.3)",padding:6,zIndex:9999,textAlign:"left"}}>
+          <a href="https://crm-lasingluten.github.io/bauer-lemans/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#333",fontSize:11,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.03em",textDecoration:"none",borderBottom:"1px solid #eee",marginBottom:4}}>🏠 Portal — todos los módulos</a>
+          <a key="crm" href="https://crm-lasingluten.github.io/crm-panificadora/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>01 \u00b7 CRM</a>
+          <a key="fichas" href="https://crm-lasingluten.github.io/fichas-rietmann/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>02 \u00b7 Fichas Técnicas & Recetas</a>
+          <a key="tarifas" href="https://crm-lasingluten.github.io/TARIFAS/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>03 \u00b7 Tarifas</a>
+          <a key="catalogos" href="https://crm-lasingluten.github.io/catalogos/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>04 \u00b7 Catálogos</a>
+          <a key="incidencias" href="https://crm-lasingluten.github.io/INCIDENCIAS/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>05 \u00b7 Incidencias</a>
+          <a key="inventario" href="https://crm-lasingluten.github.io/MOVIMIENTO-INVENTARIO/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>06 \u00b7 Movimiento Inventario</a>
+          <a key="logistica" href="https://crm-lasingluten.github.io/Servicioslogisticos/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>07 \u00b7 Servicios Logísticos</a>
+          <a key="etiquetas" href="https://crm-lasingluten.github.io/etiquetas/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>08 \u00b7 Etiquetas</a>
+          <div style={{display:"block",padding:"8px 10px",borderRadius:6,background:"rgba(0,0,0,.05)",fontWeight:600,color:"#111",fontSize:12}}>09 \u00b7 Informes & Ventas <span style={{fontWeight:400,opacity:.55}}>(aquí)</span></div>
+          <a key="agenda" href="https://crm-lasingluten.github.io/AGENDA/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>10 \u00b7 Agenda</a>
+          <a key="proyectos" href="https://crm-lasingluten.github.io/PROYECTOS-BAUER/" target="_top" style={{display:"block",padding:"8px 10px",borderRadius:6,color:"#222",fontSize:12,textDecoration:"none"}}>11 \u00b7 Proyectos</a>
+        </div>
+      </div>
         <Btn onClick={onLogout}>Salir</Btn>
       </div>
     </div>
